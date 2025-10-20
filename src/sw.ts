@@ -1,3 +1,4 @@
+import { clientsClaim, skipWaiting } from 'workbox-core';
 import { registerRoute } from 'workbox-routing';
 import { CacheableResponsePlugin } from 'workbox-cacheable-response';
 import { CacheFirst } from 'workbox-strategies';
@@ -7,9 +8,6 @@ import { HTTPMethod } from 'workbox-routing/utils/constants';
 
 const SOURCE_ORIGIN = self.location.origin;
 const TARGET_ORIGIN = 'https://vinomic.eu20.hcs.cloud.sap';
-
-// @ts-expect-error
-precacheAndRoute(self.__WB_MANIFEST || []);
 
 const logPlugin = {
     cachedResponseWillBeUsed: async ({ cacheName, request, cachedResponse }: any) => {
@@ -59,7 +57,8 @@ const rewritePlugin = {
             referrer: request.referrer,
             referrerPolicy: request.referrerPolicy,
             signal: request.signal,
-            credentials: request.credentials,
+            // credentials: request.credentials,
+            credentials: 'include',
             // @ts-expect-error: duplex ist noch nicht im TS-Typ enthalten
             duplex: request.duplex,
         });
@@ -67,6 +66,14 @@ const rewritePlugin = {
         return newRequest;
     },
 };
+
+//--- SW Lifecycle Management ---
+
+skipWaiting();
+clientsClaim();
+
+// @ts-expect-error
+precacheAndRoute(self.__WB_MANIFEST || []);
 
 ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'HEAD'].forEach((method: HTTPMethod) => {
     registerRoute(
