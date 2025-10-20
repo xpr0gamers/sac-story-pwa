@@ -1,0 +1,8 @@
+node_modules/
+build
+.npmrc
+.yarn/*
+/yarn-error.log
+**/dist
+**/.DS_Store
+coverage/

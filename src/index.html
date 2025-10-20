@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<!-- Important Note: Please edit the associated template file. The html file is generated automatically. -->
+<html>
+
+<head>
+    <!-- begin: headPrelude -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv='Content-Type' content='text/html;charset=UTF-8' />
+
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+    <meta name="viewport" content="width=device-width, user-scalable=no" />
+
+    <meta name="apple-itunes-app" content="app-id=981727250" />
+
+    <!-- <base href="/sap/fpa/ui/"> -->
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="shortcut icon" href="favicon.b6b3ef42eac71a4aaf34.ico">
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker
+                .register("sw.js")
+                .then((registration) => {
+                    console.log("✅ Service Worker registriert mit Scope:", registration.scope);
+                })
+                .catch((error) => {
+                    console.error("❌ Service Worker Registrierung fehlgeschlagen:", error);
+                });
+        }
+    </script>
+    <!-- end: headPrelude -->
+    <!-- begin: orcaBaseHelpers -->
+    <script type="text/javascript" nonce="2fcfb4f1-6f1f-4f9c-8794-5867c58d31cd">
+        if (!!document.documentMode) {
+            window.location.href = "/sap/fpa/ui/public/error/unexpectedErrorPage.xsjs?browserCheck=internet_explorer"
+        }
+    </script>
+    <script data-ui5-config type="application/json">
+        {
+  "theme": "sap_belize"
+}
+    </script>
+    <script type="text/javascript" nonce="2fcfb4f1-6f1f-4f9c-8794-5867c58d31cd">
+        (function () {
+            let _isLWV = "MIX" === "LWV";
+            if ("MIX" === "MIX") {
+                if (sessionStorage.getItem("forceAppFlow") === "true") {
+                    const sSplashInfo = sessionStorage.getItem("redirectSplash");
+                    sessionStorage.removeItem("forceAppFlow");
+                    sessionStorage.removeItem("redirectSplash");
+
+                    if (sSplashInfo) {
+                        try {
+                            const oSplash = JSON.parse(sSplashInfo);
+                            let oFontPromise = Promise.resolve();
+
+                            if (oSplash.style) {
+                                const oStyle = document.createElement("style");
+                                oStyle.id = "hcs-loading-indicator";
+                                oStyle.textContent = oSplash.style;
+                                document.head.appendChild(oStyle);
+                            }
+                            if (oSplash.font) {
+                                const oFontFace = new FontFace("72", oSplash.font, { weight: "normal", style: "normal" });
+                                oFontPromise = oFontFace.loaded;
+                                document.fonts.add(oFontFace);
+                            }
+                            if (oSplash.html) {
+                                addEventListener("DOMContentLoaded", () => {
+                                    const oBody = document.body;
+                                    oBody.insertAdjacentHTML("beforeend", oSplash.html);
+                                    const oLoading = document.querySelector(".sapUiLocalBusyIndicatorIllustration");
+                                    const oImage = document.querySelector(".sapUiLocalBusyIndicatorImage");
+                                    if (oImage) {
+                                        const onLoad = () => oFontPromise.then(() => oLoading?.classList.remove("hidden"));
+                                        oImage.addEventListener("load", onLoad);
+                                        oImage.addEventListener("error", onLoad);
+                                    }
+                                });
+                            }
+                        } catch (e) { }
+                    }
+                    _isLWV = false;
+                } else {
+                    _isLWV = (
+                        (hash, features = 0) => {
+                            const checkFlag = (flag) => !!(features & flag);
+                            const userAgent = navigator.userAgent;
+                            const isTouch = "ontouchstart" in window;
+                            const isAndroid = userAgent.indexOf("Android") > -1;
+                            const isAppleMobile = !!(userAgent.match("iPad|iPhone") || (!isAndroid && /.*Macintosh.*(Mac OS)/.test(navigator.userAgent) && isTouch));
+                            const URLSearch = new URLSearchParams(window.location.search);
+
+                            const isSupportedMode = (shellMode, mode, enableIBN) => {
+                                const oem = enableIBN || checkFlag(4);
+                                const isSticky = window.performance.getEntries()[0]?.type === "reload" && sessionStorage.getItem("lastFlow") !== "lwv";
+                                if (oem && checkFlag(128) && (checkFlag(64) || enableIBN)) {
+                                    return false;
+                                }
+                                if (oem && mode === "present") {
+                                    return false;
+                                }
+                                if (shellMode === "embed" || (checkFlag(16) && mode === "present" && !isSticky)) {
+                                    return true;
+                                }
+                                const isViewMode = (mode === "view" || mode === undefined) && checkFlag(8);
+                                return isViewMode && !(checkFlag(1) && oem) && !isSticky;
+                            };
+
+                            if (window.getAppBuildingWidgetToPaste) {
+                                return false;
+                            }
+
+                            if (!hash || (isAndroid && !checkFlag(32))) {
+                                return false;
+                            }
+
+                            if (checkFlag(2) && (window.sessionStorage.getItem("orcaOEMNonEmbeddedMode") !== "true") && (window.self === window.top)) {
+                                return false;
+                            }
+
+                            if (URLSearch.get("isSch") === "true" || URLSearch.get("PERFORMANCE_INSIGHTS_TOOL") === "true") {
+                                return false;
+                            }
+
+                            const parseQuery = (query, delim = "&") => {
+                                return (query || "").split(delim).reduce((params, pair) => {
+                                    const [key, value] = pair.split("=");
+                                    params[key] = value;
+                                    return params;
+                                }, {});
+                            };
+                            let resourceID = "";
+                            let bookmarkID = "";
+                            let isPresentMode = false;
+
+                            hash = decodeURIComponent(hash.replace(/((^#?[;/]?)|(;$))/g, ""));
+
+                            if (hash.match(/^([^&?]*)/)[1].indexOf("=") > 0) {
+                                const params = parseQuery(hash, ";");
+                                const storyType = params.type === "story";
+
+                                if (params.iframeExport === "true") {
+                                    return false;
+                                }
+                                if (storyType ? !params.name : !/^story2?$/.test(params.view_id) || !isSupportedMode(params.mode, params.mode, params.hasOwnProperty("enableIBN"))) {
+                                    return false;
+                                }
+
+                                isPresentMode = params.mode === "present";
+
+                                resourceID = storyType ? params.name : params.storyId || params.resource_id;
+                                bookmarkID = params.bookmarkId || "";
+                            } else {
+                                const [main, inner] = hash.split(/&\//);
+                                const [tool, app] = main.split("?");
+                                const appParams = parseQuery(app);
+
+                                if (appParams.iframeExport === "true") {
+                                    return false;
+                                }
+                                if (!inner || !tool || !/^story2?$/.test(tool) || !((tool === "story" && inner.match(/^s\//)) || (tool === "story2" && inner.match(/^s2\//)))) {
+                                    return false;
+                                }
+                                const [path, query] = inner.split("?");
+                                const params = parseQuery(query);
+                                if (!isSupportedMode(appParams.shellMode, params.mode, appParams.hasOwnProperty("enableIBN")) || (tool === "story" && params.resourceSubType === "TEMPLATE" && !!params.resourceId)) {
+                                    return false;
+                                }
+                                const args = path.match(/^s2?\/(.*)$/)?.[1].replace(/\/$/, "").split("/") || [];
+                                if (args.length > 1) {
+                                    return false;
+                                }
+
+                                if (["resources", "bookmarks", "customwidgets", "addons", "composites", "storyconversion"].indexOf(args[0]) !== -1) {
+                                    return false;
+                                }
+
+                                isPresentMode = params.mode === "present";
+
+                                bookmarkID = params.bookmarkId || "";
+                                resourceID = args[0] || (tool === "story" ? params.resourceId || params.resource_id : params.resource_id || (!params.resourceType || params.resourceType.toUpperCase() === "STORY" ? params.resourceId : ""));
+                            }
+
+                            if (bookmarkID) {
+                                bookmarkID = ":" + bookmarkID;
+                            }
+
+                            if (resourceID && isPresentMode && isAppleMobile) {
+                                return true;
+                            }
+
+                            if (!resourceID || localStorage.getItem("sac.lwv.unsupported." + resourceID + bookmarkID)) {
+                                return false;
+                            }
+
+                            return true;
+                        }
+                    )(location.hash, 153);
+                }
+            }
+            sessionStorage.removeItem("lastFlow");
+
+
+            const origin = "";
+
+
+            const orca = {};
+            let _confirmLanguageLoaded;
+            let _failLanguageLoaded;
+            let _uiAssetsConfigPromise;
+            let _buildManifestPromise;
+            const _manifestEntryPointName = _isLWV ? "lite-viewer-entry" : "app";
+            const _uiAssetsRelativePath = _isLWV ? "/uiAssets/liteViewer" : "";
+            const _uiAssetsFallbackPath = normalizeUiAssetsPath(origin + "/sap/fpa/ui");
+            let _hasPreLoadedMainChunks = false;
+            const _preloadSetCssFiles = {};
+            const _preloadSetJsFiles = {};
+            let _currentTheme = "sap_belize";
+            const _thirdpartyPath = "/resources/sap/ui/thirdparty/";
+            const _thirdPartyFiles = [
+                "jqueryui/jquery-ui-core.js",
+                "jqueryui/jquery-ui-widget.js",
+                "jqueryui/jquery-ui-mouse.js",
+                "jqueryui/jquery-ui-resizable.js",
+                "jqueryui/jquery-ui-effect.js",
+                "jqueryui/jquery-ui-sortable.js",
+                "jqueryui/jquery-ui-draggable.js",
+                "jqueryui/jquery-ui-droppable.js"
+            ];
+            if (_isLWV) {
+                _thirdPartyFiles.unshift("jquery.js");
+            }
+            const _supportedThemes = {
+                "sap_belize": true
+            };
+            const _ui5_to_sac = {
+                "zh": "zh-CN",
+                "zf": "zh-TW",
+                "6n": "en-GB",
+                "1p": "pt-PT",
+                "1x": "es-MX",
+                "3f": "fr-CA",
+                "iw": "he",
+                "nb": "no",
+                "sr_latn": "sh",
+                "zh_hant": "zh-TW",
+            };
+
+            function loadUIAssetsConfig() {
+                if (_uiAssetsConfigPromise) {
+                    return _uiAssetsConfigPromise;
+                }
+
+                if (_isLWV && sessionStorage.orcaLiteDevProxy) {
+                    orca.uiAssetsPath = normalizeUiAssetsPath(sessionStorage.orcaLiteDevProxy, true);
+                    _uiAssetsConfigPromise = Promise.resolve();
+                } else if (sessionStorage.orcaDevProxy && !_isLWV) {
+                    orca.uiAssetsPath = normalizeUiAssetsPath(sessionStorage.orcaDevProxy, true);
+                    _uiAssetsConfigPromise = Promise.resolve();
+                } else {
+                    if ("https://assets.sapanalytics.cloud/production/uiAssets-2025.14.16" !== "undefined") {
+                        orca.uiAssetsPath = normalizeUiAssetsPath("https://assets.sapanalytics.cloud/production/uiAssets-2025.14.16");
+                    }
+                    _uiAssetsConfigPromise = Promise.resolve();
+                }
+                return _uiAssetsConfigPromise;
+            }
+
+            function normalizeUiAssetsPath(path, abs) {
+                return path.replace(/\/$/, "") + (abs ? "" : _uiAssetsRelativePath);
+            }
+
+            function preloadList(list, prefix, testFn, type = "script", needsPreloadMap = false) {
+                if (Array.isArray(list)) {
+                    list.forEach(link => {
+                        if (testFn ? testFn(link) : true) {
+                            addPreloadLink(prefix + link, type, needsPreloadMap);
+                        }
+                    });
+                }
+            }
+
+            function preloadMainChunks() {
+                if (!_hasPreLoadedMainChunks) {
+                    orca.storyPerfTimeStart("StoryPerformanceLogging - Load and compile main chunk");
+                    if (!_isLWV) {
+                        preloadChunks(new RegExp("(\\.|\\_)firefly-runtime?.*\\.js$"));
+                        preloadChunks(new RegExp("(\\.|\\_)firefly-olap?.*\\.js$"));
+                        preloadChunks(new RegExp("(\\.|\\_)firefly-protocol?.*\\.js$"));
+                    }
+                    if (_manifestEntryPointName) {
+                        const cssEntrypoints = orca.buildManifest && orca.buildManifest.cssEntrypoints;
+                        if (cssEntrypoints && cssEntrypoints[_manifestEntryPointName] && Array.isArray(cssEntrypoints[_manifestEntryPointName]) && cssEntrypoints[_manifestEntryPointName].length > 0) {
+                            preloadList(cssEntrypoints[_manifestEntryPointName], orca.uiAssetsPath + "/", undefined, "style", true);
+                        }
+                        const entrypoints = orca.buildManifest && orca.buildManifest.entrypoints;
+                        if (entrypoints && entrypoints[_manifestEntryPointName] && Array.isArray(entrypoints[_manifestEntryPointName]) && entrypoints[_manifestEntryPointName].length) {
+                            preloadList(entrypoints[_manifestEntryPointName], orca.uiAssetsPath + "/", undefined, "script", true);
+                        }
+                        if (!_isLWV && orca.buildManifest && orca.buildManifest.mainChunksJS && orca.buildManifest.mainChunksJS.length) {
+                            preloadList(orca.buildManifest.mainChunksJS, orca.uiAssetsPath + "/");
+                        }
+                    }
+
+
+                    _hasPreLoadedMainChunks = true;
+                }
+            }
+
+            function loadJSEntryPoint(opts) {
+                function addOrcaJS(opts) {
+                    let fallbackTriggered = false;
+                    if (opts.preloadChunks) {
+                        preloadMainChunks();
+                    }
+                    const entrypoints = orca.buildManifest && orca.buildManifest.entrypoints;
+                    let uiAssetsPath = orca.uiAssetsPath;
+
+                    const loadFallback = () => {
+                        if (!fallbackTriggered) {
+                            console.log("Attempting to load the fallback entry point.");
+                            uiAssetsPath = orca.uiAssetsPath = _uiAssetsFallbackPath;
+                            orca.fallback = true;
+                            getBuildManifest(true).finally(() => {
+                                const fallbackEntryPoints = orca.buildManifest && orca.buildManifest.entrypoints[_manifestEntryPointName];
+                                if (opts.preloadChunks) {
+                                    preloadMainChunks();
+                                }
+                                if (fallbackEntryPoints) {
+                                    fallbackEntryPoints.forEach(fallbackEntryPointName => {
+                                        orca.addScript(uiAssetsPath + "/" + fallbackEntryPointName, undefined, () => {
+                                            console.log("Failed to load the fallback entry point: " + uiAssetsPath);
+                                            orca._onUnexpectedLoadingError();
+                                        });
+                                    });
+                                } else {
+                                    console.log("Failed to load the fallback entry point: " + uiAssetsPath);
+                                }
+                            });
+                            fallbackTriggered = true;
+                        }
+                    };
+
+                    if (_manifestEntryPointName && entrypoints && entrypoints[_manifestEntryPointName] && Array.isArray(entrypoints[_manifestEntryPointName]) && entrypoints[_manifestEntryPointName].length) {
+                        entrypoints[_manifestEntryPointName].forEach(entryPointName => {
+                            const src = uiAssetsPath + "/" + entryPointName;
+                            const preloadPromiseOfThisJsFile = _preloadSetJsFiles[src] || Promise.resolve();
+                            preloadPromiseOfThisJsFile.then(() => {
+                                orca.addScript(uiAssetsPath + "/" + entryPointName, undefined, () => {
+                                    console.log("Failed to load the app entry point: " + uiAssetsPath);
+                                    loadFallback();
+                                });
+                            });
+                        });
+                    } else {
+                        loadFallback();
+                    }
+
+                    Promise.all([getBuildManifest(), orca.sessionPromise]).then(promiseResponses => {
+                        orca.sessionLanguage = (promiseResponses && promiseResponses[1] && promiseResponses[1][0] && promiseResponses[1][0].session && promiseResponses[1][0].session.language) ? promiseResponses[1][0].session.language : "en";
+                        loadLanguageResources(orca.sessionLanguage);
+                    }).catch(err => {
+                        _failLanguageLoaded();
+                        console.debug("Error loading language property files. " + err.message);
+                    });
+                };
+                getBuildManifest().finally(() => addOrcaJS(opts));
+            }
+
+            function loadOrcaCSSStyle(opts) {
+                let uiAssetsPath = orca.uiAssetsPath;
+                function fallback(resolve = Promise.resolve()) {
+                    uiAssetsPath = orca.uiAssetsPath = _uiAssetsFallbackPath;
+                    orca.fallback = true;
+                    return getBuildManifest(true).finally(() => {
+                        const fallbackCssEntrypoints = orca.buildManifest && orca.buildManifest.cssEntrypoints;
+                        const fallbackCssEntrypointFilenames = _manifestEntryPointName && fallbackCssEntrypoints && fallbackCssEntrypoints[_manifestEntryPointName] || [];
+                        return Promise.all(fallbackCssEntrypointFilenames.map(cssFilename => {
+                            return new Promise((resolveFallback, reject) => {
+                                orca.addStylesheet(uiAssetsPath + "/" + cssFilename, () => {
+                                    console.log("Failed to load the fallback entry point: " + uiAssetsPath);
+                                    orca._onUnexpectedLoadingError();
+                                }, resolveFallback);
+                            });
+                        })).then(resolve);
+                    });
+
+                }
+                function addOrcaCSS() {
+                    let keepLooping = true;
+                    const cssEntrypoints = orca.buildManifest.cssEntrypoints;
+                    if (_manifestEntryPointName && cssEntrypoints && cssEntrypoints[_manifestEntryPointName]) {
+                        return Promise.all(cssEntrypoints[_manifestEntryPointName].map(entryPointFileName => {
+                            const href = uiAssetsPath + "/" + entryPointFileName;
+                            const preloadPromiseOfThisCssFile = _preloadSetCssFiles[href] || Promise.resolve();
+                            return preloadPromiseOfThisCssFile.then(
+                                () => {
+                                    if (!keepLooping) { return Promise.resolve(); }
+                                    return new Promise((resolve, reject) => {
+                                        orca.addStylesheet(href, () => {
+                                            if (keepLooping) {
+                                                keepLooping = false;
+                                                console.log("Attempting to load the fallback entry point.");
+                                                fallback(resolve);
+                                            } else {
+                                                resolve();
+                                            }
+                                        }, resolve);
+                                    });
+                                }
+                            );
+                        }));
+                    } else {
+                        return fallback();
+                    }
+                }
+
+                return getBuildManifest().finally(addOrcaCSS);
+            }
+
+            function loadSapUi5Scripts(fnOnLoad, fnOnError) {
+            }
+
+            function loadThirdParties(opts, onLoadCallback) {
+                const prefix = orca.sapUi5Url + _thirdpartyPath;
+
+                function loadTP(files) {
+                    if (files === undefined || !files.length) {
+                        return onLoadCallback;
+                    }
+                    return () => orca.addScript(prefix + files.shift(), loadTP(files));
+                }
+
+                loadTP(filterThirdParties(opts, _thirdPartyFiles).slice())();
+            }
+
+            function loadLanguageResources(sessionLanguage) {
+                try {
+                    const hashObject = orca.buildManifest.localizationResourcesHashesPerLocale;
+                    let languageChosen = sessionLanguage;
+                    let languageSet = false;
+
+                    if (typeof hashObject[languageChosen] !== "string") {
+                        if (typeof hashObject["en"] === "string") {
+                            languageChosen = "en";
+                        } else if (typeof hashObject[""] === "string") {
+                            languageChosen = "";
+                        } else {
+                            _failLanguageLoaded();
+                        }
+                    }
+
+                    const loadLanguage = (url, resolve, reject) => {
+                        const xhr = new XMLHttpRequest();
+                        xhr.open("GET", url, true);
+                        xhr.onload = () => {
+                            try {
+                                const data = JSON.parse(xhr.responseText);
+                                orca.localizationResourcesLoadingObject = data._localizationResourcesObject;
+                                languageSet = true;
+                                resolve();
+                            } catch (err) {
+                                reject && reject() || resolve()
+                            }
+                        };
+                        xhr.onerror = reject || resolve;
+                        xhr.send();
+                    };
+                    const createUrlToLocalizedResource = ((template, name, path, langHashMap) => {
+                        const localizedResourcesTemplate = template;
+                        const localizedResourcesName = name;
+                        const uiAssetsPath = path;
+                        const hashObject = langHashMap;
+                        const preparedUrl = uiAssetsPath + "/" + localizedResourcesTemplate;
+                        return (language) => preparedUrl.replace("[language]", language).replace("[contenthash]", hashObject[language]).replace("[name]", localizedResourcesName);
+                    })(orca.buildManifest.localizedResourcesTemplate, orca.buildManifest.localizedResourcesName, orca.uiAssetsPath, hashObject);
+
+                    new Promise((resolve, reject) => {
+                        loadLanguage(createUrlToLocalizedResource(languageChosen), resolve, reject);
+                    }).then(() => { }, () => {
+                        return new Promise(resolve => {
+                            if (languageChosen === "en") {
+                                loadLanguage(createUrlToLocalizedResource(""), resolve);
+                            } else if (languageChosen === "") {
+                                resolve();
+                            } else {
+                            }
+                        });
+                    }).then(() => { }, () => {
+                        return new Promise(resolve => loadLanguage(createUrlToLocalizedResource(""), resolve));
+                    }).then(() => {
+                        if (languageSet) {
+                            _confirmLanguageLoaded();
+                        } else {
+                            _failLanguageLoaded();
+                        }
+                    });
+                } catch (e) {
+                    _failLanguageLoaded();
+                }
+            }
+
+            function getEmbeddedAppSessionPromise() {
+            }
+
+            function getAuthPromise() {
+                return Promise.resolve();
+            }
+
+            function loadUserSession() {
+                const embeddedAppSessionPromise = getEmbeddedAppSessionPromise();
+                if (embeddedAppSessionPromise) {
+                    orca.sessionPromise = embeddedAppSessionPromise;
+                } else if (!orca.sessionPromise) {
+                    orca.storyPerfTimeStart("Load session");
+                    orca.storyPerfTimeStart("Log On without Redirect");
+                    orca.storyPerfTimeStart("Load Story without Redirect");
+                    orca.sessionPromise = getAuthPromise().then(() => new Promise((resolve, reject) => {
+                        orca.loadSessionXHR(resolve, reject, FPA_CSRF_TOKEN);
+                    }));
+                }
+            }
+
+            function adjustURLRequestedLocale() {
+                if (orca.uriParams["lang"]) {
+                    let sLang = orca.uriParams["lang"];
+                    const adjustLang = sTestLang => _ui5_to_sac[sTestLang] && (orca.uriParams["lang"] = _ui5_to_sac[sTestLang]);
+
+                    if (sLang === "system") {
+                        sLang = orca.uriParams["lang"] = navigator.language;
+                    }
+
+                    sLang = sLang.toLowerCase().replace("-", "_");
+
+                    if (!/zh_tw/.test(sLang) && !adjustLang(sLang)) {
+                        adjustLang(sLang.replace(/_.*$/, ""));
+                    }
+                }
+            }
+
+            function getNormalizedLocaleImpl(sLang, aAcceptedLang, sDefaultLang) {
+                let sLangCode = sDefaultLang;
+                if (sLang) {
+                    if (aAcceptedLang.length) {
+                        const sRequestLang = sLang.toLowerCase().replace("-", "_");
+                        aAcceptedLang.some(sAcceptedLang => {
+                            const sTestLang = sAcceptedLang.toLowerCase();
+                            if (sRequestLang === sTestLang) {
+                                sLangCode = sAcceptedLang;
+                                return true;
+                            } else if (sRequestLang.replace(/_.*$/, "") === sTestLang) {
+                                sLangCode = sAcceptedLang;
+                            }
+                        });
+                    }
+                }
+
+                return sLangCode;
+            }
+
+            function getNormalizedLocale(sLang, bUseDefault) {
+                return getNormalizedLocaleImpl(sLang, orca.supportedLocales, bUseDefault ? "en" : undefined);
+            }
+
+            function getDataAccessLanguageFromURL() {
+                const adjustLang = (sLang) => {
+                    if (sLang) {
+                        const sTestLang = sLang.toLowerCase().replace("-", "_");
+                        if (sTestLang === "zh_cn") {
+                            sLang = "zh";
+                        } else if (sTestLang === "zh_tw") {
+                            sLang = "zf";
+                        } else if (sTestLang === "en_gb") {
+                            sLang = "en_UK";
+                        }
+                    }
+                    return sLang;
+                };
+
+                return getNormalizedLocaleImpl(orca.uriParams["dataAccessLanguage"], orca.supportedDALocales)
+                    || getNormalizedLocaleImpl(adjustLang(orca.uriParams["lang"]), orca.supportedDALocales);
+            }
+
+            function resizeResourceTimingBuffer() {
+                if (orca.uriParams["enableRAPTR"] === "true") {
+                    const bufferSizeOverride = Number(orca.uriParams["resTimingBufferSize"]);
+                    const bufferSize = isNaN(bufferSizeOverride) ? 1000 : bufferSizeOverride;
+                    if (window.performance && performance.setResourceTimingBufferSize && window.sap && bufferSize > 0) {
+                        performance.setResourceTimingBufferSize(bufferSize);
+                    }
+                }
+            }
+
+            function perfTimeEndPerformanceLog(markName) {
+                if (window.performance && performance.mark) {
+                    performance.mark("EndOf[" + markName + "0]");
+                    const start = performance.getEntriesByName("StartOf[" + markName + "0]");
+                    if (start && start.length) {
+                        performance.measure(markName, "StartOf[" + markName + "0]", "EndOf[" + markName + "0]");
+                        const measures = performance.getEntriesByName(markName, "measure");
+                        if (measures.length === 1) {
+                            sessionStorage.setItem(markName, measures[0].duration);
+                        }
+                    } else {
+                        const storedStart = sessionStorage.getItem(markName);
+                        if (storedStart) {
+                            console.timeEnd(markName + " since html loaded");
+                            sessionStorage.removeItem(markName);
+                        }
+                    }
+                }
+            }
+
+            function addPreloadLink(href, type, needsPreloadMap = false) {
+                const script = document.createElement("link");
+                script.rel = "preload";
+                script.href = href;
+                script.as = type;
+                if (needsPreloadMap) {
+                    const preloadSetByType = type === "style" ? _preloadSetCssFiles : _preloadSetJsFiles;
+                    preloadSetByType[href] = new Promise((resolve, reject) => {
+                        script.onload = () => {
+                            resolve();
+                        };
+                        script.onerror = () => {
+                            resolve();
+                        };
+                    });
+                }
+                script.crossOrigin = "anonymous";
+                document.head.appendChild(script);
+            }
+
+            function preloadChunks(targetRegex) {
+                preloadList(orca.buildManifest.assets, orca.uiAssetsPath + "/", asset => targetRegex.test(asset));
+            }
+
+            function getBuildManifest(fallback) {
+                if (false && (_isLWV ? !sessionStorage.orcaLiteDevProxy : !sessionStorage.orcaDevProxy)) {
+                    orca.buildManifest = undefined[_isLWV ? "LWV" : "APP"];
+                    _buildManifestPromise = new Promise(resolve => {
+                        preloadMainChunks();
+                        resolve({
+                            status: 200,
+                            getResponseHeader: () => undefined
+                        });
+                    });
+                } else {
+                    if (!_buildManifestPromise || fallback) {
+                        _buildManifestPromise = new Promise((resolve, reject) => {
+                            const xhr = new XMLHttpRequest();
+                            let url = orca.uiAssetsPath + "/uiAssets/build-manifest.json";
+                            if (!orca._productionDomains.some(domain => url.includes(domain))) {
+                                url += (/\?/.test(url) ? "&" : "?") + "_=" + orca._buildTimestamp;
+                            }
+                            xhr.open("GET", url, true);
+                            xhr.onload = () => {
+                                try {
+                                    orca.buildManifest = JSON.parse(xhr.responseText);
+                                } catch (err) {
+                                    console.debug("Error parsing manifest file: " + err.message);
+                                } finally {
+                                    resolve(xhr);
+                                }
+                                preloadMainChunks();
+                            };
+                            xhr.onerror = () => {
+                                console.log("Could not get the manifest file: " + xhr.status);
+                                reject(xhr);
+                            };
+                            xhr.send();
+                        });
+                    }
+                }
+                return _buildManifestPromise;
+            }
+
+            function isActiveFT(featureOn, featureToggle) {
+                return featureOn;
+            }
+
+            function getFTforRaptr(featureToggle) {
+                let featureOn = !featureToggle || orca.uriParams[featureToggle] === "true" || orca.uriParams["enableRAPTR"] === "true";
+                return isActiveFT(featureOn, featureToggle);
+            }
+
+            function identifyTenant() {
+                return undefined;
+            }
+
+            function getTenantInfo() {
+                let tenant = orca.uriParams.tenant || identifyTenant();
+                if (tenant) {
+                    return tenant.toUpperCase();
+                }
+            }
+
+            function createUriParams() {
+                return {};
+            }
+
+            function filterThirdParties(opts, files) {
+                if (opts.tp) {
+                    return files.filter(file => !opts.tp[file.replace(/^(jqueryui\/jquery-ui-)?([^\.]*)\.js$/, "$2")]);
+                }
+                return files;
+            }
+
+            Object.assign(orca, {
+                _productionMode: true,
+                _buildTimestamp: 1757538761314,
+                _productionDomains: Object.freeze([
+                    "assets.sapanalytics.cloud",
+                    "assets.sapanalyticscloud.cn"
+                ]),
+                useNativeXhr: true,
+                requestedEntryPoint: _isLWV ? "lite-viewer-entry" : "orca-app",
+                uriParams: createUriParams(),
+                tenant: undefined,
+                buildManifest: {
+                    assets: [],
+                    entrypoints: []
+                },
+                isMixFlowAvailable: true,
+                isWidgetAPI: false,
+                origin: origin,
+                isRunningDevServer: false,
+                uiAssetsPath: _uiAssetsFallbackPath,
+                supportedLocales: [
+                    "ar",
+                    "bg",
+                    "zh_CN",
+                    "zh_TW",
+                    "hr",
+                    "ca",
+                    "cs",
+                    "cy",
+                    "nl",
+                    "da",
+                    "en",
+                    "en_GB",
+                    "fi",
+                    "fr",
+                    "fr_CA",
+                    "de",
+                    "de_CH",
+                    "el",
+                    "et",
+                    "lv",
+                    "he",
+                    "hi",
+                    "hu",
+                    "id",
+                    "it",
+                    "ja",
+                    "ko",
+                    "lt",
+                    "ms",
+                    "no",
+                    "pl",
+                    "pt",
+                    "pt_PT",
+                    "ro",
+                    "ru",
+                    "sh",
+                    "sk",
+                    "sl",
+                    "es",
+                    "es_MX",
+                    "sv",
+                    "th",
+                    "tr",
+                    "uk",
+                    "vi",
+                    "en_US_sappsd",
+                    "en_US_saprigi"
+                ],
+                supportedDALocales: [
+                    "af",
+                    "ar",
+                    "bg",
+                    "ca",
+                    "zh",
+                    "zf",
+                    "hr",
+                    "cs",
+                    "cy",
+                    "da",
+                    "nl",
+                    "en_UK",
+                    "en",
+                    "et",
+                    "fa",
+                    "fi",
+                    "fr_CA",
+                    "fr",
+                    "de",
+                    "el",
+                    "he",
+                    "hi",
+                    "hu",
+                    "is",
+                    "id",
+                    "it",
+                    "ja",
+                    "kk",
+                    "ko",
+                    "lv",
+                    "lt",
+                    "ms",
+                    "no",
+                    "pl",
+                    "pt",
+                    "pt_PT",
+                    "z1",
+                    "ro",
+                    "ru",
+                    "sr",
+                    "sh",
+                    "sk",
+                    "sl",
+                    "es",
+                    "es_MX",
+                    "sv",
+                    "th",
+                    "tr",
+                    "uk",
+                    "vi"
+                ],
+                loadSessionXHR: function (resolve, reject, csrfToken) {
+                    const xhr = new XMLHttpRequest();
+                    const url = origin + "/sap/fpa/services/rest/epm/session" + "?action=logon" + (orca.tenant ? "&tenantName=" + orca.tenant : "") +
+                        (orca.urlRequestedLocale ? "&lang=" + orca.urlRequestedLocale : "") +
+                        (orca.urlDataAccessLanguage ? "&dataAccessLanguage=" + orca.urlDataAccessLanguage : "");
+                    xhr.open("GET", url, true);
+                    xhr.setRequestHeader("X-CSRF-Token", csrfToken ? csrfToken : "Fetch");
+                    if ("false" !== "true" || window.location.hash.length < 15000) {
+                        xhr.setRequestHeader("X-Referrer-Hash", window.location.hash);
+                    }
+                    xhr.setRequestHeader("cache-control", "no-cache");
+                    xhr.onload = () => {
+                        let sessionResponse = xhr.responseText;
+                        try {
+                            if (xhr.getResponseHeader("com.sap.cloud.security.login") === "login-request") {
+                                location.reload();
+                            }
+                            sessionResponse = JSON.parse(xhr.responseText);
+                            if (sessionResponse.session.language) {
+                                sessionResponse.session.language = getNormalizedLocale(sessionResponse.session.language, true);
+                            }
+                        } catch (err) {
+                            console.debug("Error parsing session JSON." + err.message);
+                        } finally {
+                            orca.isNode = sessionResponse && sessionResponse.isNode;
+                            resolve([sessionResponse, xhr.status, xhr]);
+                            orca.storyPerfTimeEnd("Load session");
+                        }
+                    };
+                    xhr.onerror = () => {
+                        reject([xhr, xhr.status]);
+                    };
+                    xhr.send();
+                },
+                loadLanguageResourcePromise: new Promise((resolve, reject) => {
+                    _confirmLanguageLoaded = resolve;
+                    _failLanguageLoaded = reject;
+                }),
+                getFormattedTime: () => {
+                    const oDate = new Date();
+                    return oDate.toLocaleTimeString() + "." + oDate.toISOString().slice(-4, -1) + " ms";
+                },
+                perfConsoleLog: (message, appendTime) => {
+                    if (orca.uriParams["sap-raptr-console"]) {
+                        console.log(message + (appendTime ? orca.getFormattedTime() : ""));
+                    }
+                },
+                perfTimeStart: (message, featureToggle, store2Session, id, enableExclusion) => {
+                    if (getFTforRaptr(featureToggle)) {
+                        orca.perfConsoleLog(message + " - Timer starts ", true);
+                        if (message === "Log On") {
+                            sessionStorage.setItem("logOnTstamp", (new Date()).getTime());
+                        }
+                        if (["Load Story from URL", "Load Application Runtime from URL", "Load Presentation from URL", "Load Application from URL"].includes(message)) {
+                            sessionStorage.setItem("openStoryTstampFromURL", (new Date()).getTime());
+                            sessionStorage.removeItem("openStoryTstamp");
+                        }
+                        if (["View Story", "View Application Runtime", "View Application", "View Presentation"].includes(message)) {
+                            if (sessionStorage.getItem("openStoryTstamp")) {
+                                sessionStorage.removeItem("openStoryTstampFromURL");
+                            }
+                            sessionStorage.setItem("openStoryTstamp", (new Date()).getTime());
+                        }
+                        if (store2Session) {
+                            console.time(message + " since html loaded");
+                            let appHtmlLoadStart;
+                            if (window.performance && performance.timeOrigin) {
+                                appHtmlLoadStart = performance.timeOrigin;
+                            } else {
+                                appHtmlLoadStart = (new Date()).getTime();
+                            }
+                            sessionStorage.setItem(message, appHtmlLoadStart);
+                        } else {
+                            if (window.sap && sap.raptr) {
+                                sap.raptr.logBegin(message, id, 1, enableExclusion);
+                            } else if (window.performance && performance.mark) {
+                                performance.mark("StartOf[" + message + "0]");
+                            }
+                        }
+                    }
+                },
+                perfTimeEnd: (message, featureToggle, id, usageTrackingThreshold, duplicateWin, measureType, customInfo, excludeInMark, properties) => {
+                    if (getFTforRaptr(featureToggle)) {
+                        orca.perfConsoleLog(message + " - Timer ends ", true);
+                        if (!duplicateWin) {
+                            duplicateWin = "FIRST";
+                        }
+                        if (window.sap && sap.raptr) {
+                            let endName = "";
+                            const widgetAPI = !!message.startsWith("Render Widget from API in ");
+                            if (widgetAPI && sessionStorage.getItem(message)) {
+                                sap.raptr.externalMeasure(message, performance.now() - sessionStorage.getItem(message));
+                                sessionStorage.removeItem(message);
+                            } else {
+                                endName = sap.raptr.logEnd(message, id, duplicateWin, 1, usageTrackingThreshold, measureType, customInfo, excludeInMark, properties);
+                            }
+                            if (orca.uriParams["sap-raptr-console"] && endName.indexOf("StartOf") !== 0) {
+                                const measures = sap.raptr.getEntriesByName(message, "measure");
+                                if (measures.length) {
+                                    orca.perfConsoleLog(message + ": " + measures[measures.length - 1].duration + "ms");
+                                }
+                            } else if (widgetAPI) {
+                                const measures = sap.raptr.getEntriesByName(message, "measure");
+                                if (measures.length) {
+                                    console.log(message + ": " + measures[measures.length - 1].duration + "ms");
+                                }
+                            }
+                        } else {
+                            perfTimeEndPerformanceLog(message);
+                        }
+                    }
+                },
+                storyPerfTimeStart: (message, store2Session) => orca.perfTimeStart(message, "STORY_PERFORMANCE_LOGGING", store2Session),
+                storyPerfTimeEnd: message => orca.perfTimeEnd(message, "STORY_PERFORMANCE_LOGGING"),
+                getSessionPerfLog: (message, featureToggle) => {
+                    if (getFTforRaptr(featureToggle) && window.sap && sap.raptr) {
+                        const duration = sessionStorage.getItem(message);
+                        if (duration) {
+                            sap.raptr.externalMeasure(message, duration);
+                            sessionStorage.removeItem(message);
+                            orca.perfConsoleLog(message + ": " + duration + "ms");
+                        }
+                    }
+                },
+                userFriendlyPerfTimeActionStart: message => orca.perfTimeStart(message),
+                userFriendlyPerfTimeActionEnd: (message, usageTrackingThreshold, duplicateWin) => orca.perfTimeEnd(message, null, null, usageTrackingThreshold, duplicateWin, "userFriendly", "ActionTiming"),
+                externalPerfLog: (message, duration, featureToggle, id, usageTrackingThreshold, startTime, measureType, measureDetail, customInfo) => {
+                    if (getFTforRaptr(featureToggle) && !isNaN(duration)) {
+                        orca.perfConsoleLog(message + ": " + duration + "ms");
+                        if (window.sap && window.sap.raptr) {
+                            sap.raptr.externalMeasure(message, duration, id, usageTrackingThreshold, startTime, measureType, measureDetail, customInfo);
+                        }
+                    }
+                },
+                userFriendlyPerfTimeStart: (widgetMeasure, widgetType, widgetId, widgetSubmeasure) => {
+                    const timestamp = orca.userFriendlyActionTimestamp;
+                    if (window.sap && window.sap.raptr && widgetMeasure === "render") {
+                        const startMark = sap.raptr.getEntriesByRegex("Measure: " + widgetMeasure + ", Type: " + widgetType + ", ID: " + widgetId + ", Timestamp: " + timestamp, "mark");
+                        if (startMark.length > 0) {
+                            return;
+                        }
+                    }
+                    const raptrId = widgetMeasure + "_" + widgetType + "_" + widgetId;
+                    const widgetSubmeasureStr = widgetSubmeasure ? ', Submeasure: "' + widgetSubmeasure + '"' : "";
+                    const timestampStr = timestamp ? ', Timestamp: ' + timestamp : "";
+                    orca.perfTimeStart("Measure: " + widgetMeasure + ", Type: " + widgetType + ", ID: " + widgetId + timestampStr + widgetSubmeasureStr, null, null, raptrId);
+                },
+                userFriendlyPerfTimeEnd: (widgetMeasure, widgetType, widgetTitle, widgetId, widgetSubmeasure, keyValueData) => {
+                    const raptrId = widgetMeasure + "_" + widgetType + "_" + widgetId;
+                    const widgetSubmeasureStr = widgetSubmeasure ? ', Submeasure: "' + widgetSubmeasure + '"' : "";
+                    const timestampStr = orca.userFriendlyActionTimestamp ? ', Timestamp: ' + orca.userFriendlyActionTimestamp : "";
+                    orca.perfTimeEnd("Measure: " + widgetMeasure + ", Type: " + widgetType + ", ID: " + widgetId + timestampStr + widgetSubmeasureStr, null, raptrId, null, "ONE", "userFriendly", { widgetTitle: widgetTitle, keyValueData: keyValueData });
+                },
+                userFriendlyPerfTimeActionExternalTime: (message, duration, usageTrackingThreshold, startTime) => orca.externalPerfLog(message, duration, null, null, usageTrackingThreshold, startTime, "userFriendly", null, "ActionTiming"),
+                performanceMeasurementFlags: {
+                    successfulLogon: false,
+                    enteringCredential: false,
+                    openingPresentation: false,
+                    isTemporaryStory: false
+                },
+                forceCloseUserFriendlyOpenLogs: () => {
+                    orca.perfTimeEnd("View Story", null, null, null, "ONE", null, null, null, { forceClose: true });
+                    orca.perfTimeEnd("Load Story from URL", null, null, null, "ONE", null, null, null, { forceClose: true });
+                    orca.perfTimeEnd("View Presentation", null, null, null, "ONE", null, null, null, { forceClose: true });
+                    orca.perfTimeEnd("Load Presentation from URL", null, null, null, "ONE", null, null, null, { forceClose: true });
+                    orca.perfTimeEnd("View Application Runtime", null, null, null, "ONE", null, null, null, { forceClose: true });
+                    orca.perfTimeEnd("Load Application Runtime from URL", null, null, null, "ONE", null, null, null, { forceClose: true });
+                    orca.perfTimeEnd("View Application", null, null, null, "ONE", null, null, null, { forceClose: true });
+                    orca.perfTimeEnd("Load Application from URL", null, null, null, "ONE", null, null, null, { forceClose: true });
+                },
+                addStylesheet: (href, fnOnError, fnOnLoad) => {
+                    const link = document.createElement("link");
+                    link.type = "text/css";
+                    link.rel = "stylesheet";
+                    link.crossOrigin = "anonymous";
+                    link.href = href;
+                    if (fnOnError) {
+                        link.onerror = fnOnError;
+                    }
+                    if (fnOnLoad) {
+                        let intervalCounter = 0;
+                        let cssStyleSheetLoadCheckingInterval = null;
+                        let loaded = false;
+                        const styleSheetErrorHandler = (message, exception = null) => {
+                            if (cssStyleSheetLoadCheckingInterval) {
+                                clearInterval(cssStyleSheetLoadCheckingInterval);
+                            }
+                            if (exception) {
+                                console.error(exception);
+                            }
+                            console.log(message);
+                            if (fnOnError) {
+                                fnOnError();
+                            }
+                        };
+                        link.onload = () => {
+                            const checkForLoadedStylesheet = () => {
+                                try {
+                                    if (intervalCounter < 10) {
+                                        for (var i = 0; i < document.styleSheets.length; i++) {
+                                            if (document.styleSheets[i].href == link.href) {
+                                                if (cssStyleSheetLoadCheckingInterval) {
+                                                    clearInterval(cssStyleSheetLoadCheckingInterval);
+                                                }
+                                                fnOnLoad();
+                                                loaded = true;
+                                            }
+                                        }
+                                    } else {
+                                        styleSheetErrorHandler("Unable to find stylesheet after 10 retries; loading fallback instead");
+                                    }
+                                } catch (e) {
+                                    styleSheetErrorHandler("Unable to load stylesheet; loading fallback instead", e);
+                                } finally {
+                                    intervalCounter++;
+                                }
+                            }
+                            checkForLoadedStylesheet();
+                            if (!loaded) {
+                                cssStyleSheetLoadCheckingInterval = setInterval(checkForLoadedStylesheet, 100);
+                            }
+                        };
+                    }
+                    document.head.appendChild(link);
+                },
+                addScript: (src, fnOnLoad, fnOnError) => {
+                    return new Promise((resolve, reject) => {
+                        const script = document.createElement("script");
+                        script.type = "text/javascript";
+                        script.src = src;
+                        script.crossOrigin = "anonymous";
+                        script.onload = () => {
+                            resolve();
+                            if (fnOnLoad) {
+                                fnOnLoad();
+                            }
+                        };
+                        script.onerror = () => {
+                            reject();
+                            if (fnOnError) {
+                                fnOnError();
+                            }
+                        };
+                        document.head.appendChild(script);
+                    });
+                },
+                loadEntryPoints: opts => {
+                    if (_isLWV) {
+                        opts.waitForUI5 = false;
+                    }
+
+                    function loadThirdPartiesCont() {
+                        function loadOrcaJSAndCssEntrypoint(opts) {
+                            loadOrcaCSSStyle(opts).then(() => loadJSEntryPoint(opts));
+                        }
+                        if (opts.waitForUI5) {
+                            sap.ui.getCore().attachInit(() => {
+                                loadOrcaJSAndCssEntrypoint(opts);
+                            });
+                        } else {
+                            loadOrcaJSAndCssEntrypoint(opts);
+                        }
+                    }
+                    function loadScripts() {
+                        loadThirdParties(opts, () => {
+                            resizeResourceTimingBuffer();
+                            if (!_isLWV) {
+                                orca.storyPerfTimeStart("StoryPerformanceLogging - Load UI5 core - Part 2");
+
+                                sap.ui.getCore().attachInit(() => orca.storyPerfTimeEnd("StoryPerformanceLogging - Load UI5 core - Part 2"));
+
+                                if (orca.isDebugLog) {
+                                    const Log = sap.ui.require("sap/base/Log");
+                                    Log.setLevel(Log.Level.DEBUG);
+                                }
+                            }
+                            if (opts.configurableUIAssetsLocation) {
+                                loadUIAssetsConfig().finally(loadThirdPartiesCont);
+                            } else {
+                                loadThirdPartiesCont();
+                            }
+                        });
+                    }
+
+                    if (opts.configurableUIAssetsLocation) {
+                        loadUIAssetsConfig().then(getBuildManifest);
+                    }
+                    loadUserSession();
+
+                    preloadList(filterThirdParties(opts, _thirdPartyFiles), orca.sapUi5Url + _thirdpartyPath);
+
+                    if (_isLWV) {
+                        loadScripts();
+                    } else {
+                        loadSapUi5Scripts(loadScripts);
+                    }
+                },
+                isSentryEnabled: () => true,
+                _onUnexpectedLoadingError: (reload) => {
+                    if (reload) {
+                        location.reload();
+                    } else {
+                        location.href = origin + "/sap/fpa/ui/public/error/unexpectedErrorPage.xsjs" + (orca.tenant ? "?tenant=" + orca.tenant : "");
+                    }
+                }
+            });
+
+
+            orca.isDebugLog = (orca.uriParams["sap-debug-log"] || "").toLowerCase() === "true";
+            orca.tenant = getTenantInfo();
+
+            adjustURLRequestedLocale();
+            orca.urlRequestedLocale = getNormalizedLocale(orca.uriParams["lang"]);
+            orca.urlDataAccessLanguage = getDataAccessLanguageFromURL();
+
+            const orcaFqdn = location.hostname.split(".");
+            if ((orca.uriParams["sapui5-china"] || "").toLowerCase() === "true" || orcaFqdn.length >= 2 && orcaFqdn[1].substr(0, 2).toUpperCase() === "CN") {
+                orca.sapUi5Url = "https://sapui5.cn1.platform.sapcloud.cn/1.120.2";
+            } else {
+                orca.sapUi5Url = "https://sapui5.hana.ondemand.com/1.120.2";
+            }
+
+            const FPA_CSRF_TOKEN = orca.uriParams.fpaCsrfToken;
+
+            window.orca = orca;
+            window.FPA_CSRF_TOKEN = FPA_CSRF_TOKEN;
+
+            function loadSapUi5Scripts(fnOnLoad, fnOnError) {
+                orca.storyPerfTimeStart("StoryPerformanceLogging - Load UI5 core");
+
+                function onLoadPerfTimeEndWrapper(fn) {
+                    return () => {
+                        orca.storyPerfTimeEnd("StoryPerformanceLogging - Load UI5 core");
+                        fn();
+                    };
+                }
+
+                window["sap-ui-config"] = {
+                    "theme": "sap_belize",
+                    "language": "en",
+                    "libs": "sap.ui.commons,sap.m,sap.ui.ux3,sap.ui.table,sap.ui.richtexteditor,sap.ui.layout",
+                    "resourceRoots": {
+                        "sap.fpa.sparca.ui": "/sap/fpa/services/dm/sparca/dataWrangler/js"
+                    },
+                    "preload": "async",
+                    "bindingSyntax": "simple",
+                    "xxDeactivateThemeFallback": true,
+                    "productive": true
+                };
+                const coreSapUi5File = (orca.uriParams["sap-ui-debug"] || "").toLowerCase() === "true" ? "sap-ui-core-dbg.js" : "sap-ui-core.js";
+                orca.addScript(orca.sapUi5Url + "/resources/" + coreSapUi5File, onLoadPerfTimeEndWrapper(fnOnLoad), onLoadPerfTimeEndWrapper(fnOnError));
+            }
+            function getEmbeddedAppSessionPromise() {
+                if (window.EmbeddedAppSession && window.EmbeddedAppSession.getSession && window.EmbeddedAppSession.getHeaders) {
+                    const rawSession = window.EmbeddedAppSession.getSession();
+                    const rawHeaders = window.EmbeddedAppSession.getHeaders();
+                    if (rawSession && rawHeaders) {
+                        try {
+                            const session = typeof rawSession === "string" ? JSON.parse(rawSession) : rawSession;
+                            const headers = typeof rawHeaders === "string" ? JSON.parse(rawHeaders) : rawHeaders;
+                            return new Promise(resolve => {
+                                const xhr = {
+                                    status: 200,
+                                    getResponseHeader: key => headers[key.toLowerCase()]
+                                };
+                                resolve([session, 200, xhr]);
+                            });
+                        } catch (e) {
+                            console.log("Failed to parse EmbeddedAppSession JSON object");
+                        }
+                    }
+                    return null;
+                }
+            }
+            function isActiveFT(featureOn, featureToggle) {
+                if (!_isLWV && !featureOn) {
+                    try {
+                        if (sap.fpa.ui.infra.common.FeatureToggle.hasFeatures()) {
+                            return sap.fpa.ui.infra.common.FeatureToggle.isActive(featureToggle);
+                        }
+                    } catch (err) { }
+                }
+                return featureOn;
+            }
+            function getNormalizedURL(sURL) {
+                const oURL = new URL(sURL);
+                const preservedTheme = performance.getEntries()[0]?.type === "reload" ? sessionStorage.getItem("preservedTheme") : "";
+                const requiredTheme = orca.urlRequestedTheme = preservedTheme || sessionStorage.getItem("oemRequestedTheme") || oURL.searchParams.get("sap-ui-theme");
+
+                sessionStorage.removeItem("preservedTheme");
+                if (requiredTheme && requiredTheme !== _currentTheme) {
+                    if (_supportedThemes[requiredTheme]) {
+                        _currentTheme = requiredTheme;
+                    } else {
+                        if (oURL.searchParams.get("sap-ui-theme")) {
+                            orca.uriParams["sap-ui-theme"] = _currentTheme;
+                            oURL.searchParams.set("sap-ui-theme", _currentTheme);
+                            sURL = oURL.toString();
+                        }
+                    }
+                }
+                if (orca.urlRequestedTheme === _currentTheme) {
+                    delete orca.urlRequestedTheme;
+                }
+
+                return sURL;
+            }
+            function identifyTenant() {
+                const pathFragments = location.pathname.split("/");
+                const indexOfTenantsFragment = pathFragments.indexOf("tenants");
+                if (indexOfTenantsFragment > -1) {
+                    return pathFragments[indexOfTenantsFragment + 1];
+                }
+            }
+            function createUriParams() {
+                const uriParams = {};
+
+                if (location.search) {
+                    location.search.substring(1).split("&").forEach(item => {
+                        const parts = item.split("=");
+                        uriParams[parts[0]] = parts[1] && decodeURIComponent(parts[1]);
+                    });
+                }
+
+                return uriParams;
+            }
+
+            const sURL = getNormalizedURL(location.href);
+            if (sURL !== location.href) {
+                history.replaceState(undefined, undefined, sURL);
+            }
+        }());
+        //# sourceURL=orcaBaseHelpers.js
+    </script>
+    <!-- end: orcaBaseHelpers -->
+
+    <script type="text/javascript" nonce="2fcfb4f1-6f1f-4f9c-8794-5867c58d31cd">
+        const href = location.href;
+
+        if (href.indexOf("storyId=") > -1 || href.indexOf("presentationId=") > -1 || href.indexOf("&/s/") > -1 || href.indexOf("&/db/") > -1) {
+            orca.storyPerfTimeStart("StoryPerformanceLogging - Total Time for the user to see the story", true);
+        }
+        if (window.sessionStorage) {
+            if (!window.sessionStorage.getItem("Log On")) {
+                orca.perfTimeStart("Log On", null, true);
+            } else {
+                const storedTime = window.sessionStorage.getItem("Log On");
+                const nowDate = (new Date()).getTime();
+                if (window.performance && window.performance.timeOrigin && window.performance.now) {
+                    const offset = nowDate - window.performance.timeOrigin + window.performance.now();
+                    window.sessionStorage.setItem("Log On", (storedTime - offset));
+                }
+                if ((nowDate - storedTime) > 10000) {
+                    orca.perfTimeStart("Log On", null, true);
+                } else {
+                    console.time("Log On since html loaded");
+                }
+            }
+        }
+    </script>
+
+
+    <script type="text/javascript" nonce="2fcfb4f1-6f1f-4f9c-8794-5867c58d31cd">
+        document.addEventListener("visibilitychange", orca.forceCloseUserFriendlyOpenLogs);
+
+        if (window.sessionStorage) {
+            window.sessionStorage.removeItem("StoryPerformanceLogging - [SubTotal] Main View");
+            window.sessionStorage.removeItem("StoryPerformanceLogging - App Start");
+            window.sessionStorage.removeItem("Load Homescreen from URL");
+            window.sessionStorage.removeItem("Load Presentation from URL");
+            window.sessionStorage.removeItem("Load Story from URL");
+            window.sessionStorage.removeItem("Load Application Runtime from URL");
+            window.sessionStorage.removeItem("Load Application from URL");
+        }
+
+        orca.storyPerfTimeStart("StoryPerformanceLogging - [SubTotal] Main View", true);
+        orca.storyPerfTimeStart("StoryPerformanceLogging - App Start", true);
+
+        if (document.visibilityState && document.visibilityState !== "hidden") {
+            const hash = location.hash;
+            if (hash === "" || hash.indexOf("view_id=home") !== -1 || hash.match(/^#\/?home/)) {
+                orca.perfTimeStart("Load Homescreen from URL", null, true);
+            }
+            if ((href.indexOf("&/db/") > -1 && href.indexOf("mode=edit") < 0) || (href.indexOf("view_id=digital-boardroom-view") > -1 && href.indexOf("presentationId=") > -1)) {
+                orca.perfTimeStart("Load Presentation from URL", null, true);
+            } else if (href.indexOf("&/s/") > -1 || href.indexOf("view_id=story") > -1 || href.indexOf("&/s2/") > -1 || href.indexOf("view_id=story2") > -1) {
+                orca.perfTimeStart("Load Story from URL", null, true);
+            } else if ((href.indexOf("view_id=appBuilding") > -1 && href.indexOf("appId=") > -1) || href.indexOf("&/aa/") > -1) {
+                if (href.indexOf("mode=view") > -1 || href.indexOf("mode=present") > -1 || href.indexOf("mode=embed") > -1 || href.indexOf("shellMode=embed") > -1) {
+                    orca.perfTimeStart("Load Application Runtime from URL", null, true);
+                } else {
+                    orca.perfTimeStart("Load Application from URL", null, true);
+                }
+            }
+        }
+    </script>
+
+    <!-- begin: loadEntryPoints -->
+    <script type="text/javascript" nonce="2fcfb4f1-6f1f-4f9c-8794-5867c58d31cd">
+        orca.loadEntryPoints({
+            waitForUI5: true,
+            preloadChunks: true,
+            configurableUIAssetsLocation: true,
+            extractCSS: true,
+        });
+    </script>
+    <!-- end: loadEntryPoints -->
+
+    <script type="text/javascript" nonce="2fcfb4f1-6f1f-4f9c-8794-5867c58d31cd">
+
+    </script>
+
+</head>
+
+<body class="sapUiBody sapUiSizeCompact" role="application">
+    <div id="content"></div>
+</body>
+
+
+
+</html>
